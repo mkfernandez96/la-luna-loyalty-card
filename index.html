@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loyalty Card</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #5b3fe0; }
+    iframe { border: 0; width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+<script>
+  // Your Apps Script web app URL (the one ending in /exec)
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbykLdPOxygyHcYRndsfh-lM4yvIohHcdX-iUUC2vCQGMt7_HiohwTsvVFcus1YHFz9CNg/exec';
+
+  var t = (new URLSearchParams(location.search).get('t') || '').trim();
+  var f = document.createElement('iframe');
+  f.src = APP_URL + '?t=' + encodeURIComponent(t);
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
